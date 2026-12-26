@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>ရွှေသုံးလုံး Golden3D</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:radial-gradient(circle at top,#18395b,#071426 65%);
+ color:white;
+ font-family:Arial,"Myanmar Text",sans-serif;
+ min-height:100vh;
+ padding:18px 14px 30px;
+}
+.app{max-width:430px;margin:auto}
+.header{text-align:center;padding:22px 10px}
+.logo{
+ color:#ffd66b;font-size:32px;font-weight:900;
+ letter-spacing:2px;
+ text-shadow:0 0 18px #d69b35;
+}
+.sub{color:#d7b75c;font-size:13px;margin-top:8px}
+.panel{
+ background:linear-gradient(145deg,#142d49,#0b1d32);
+ border:1px solid #b58b3b;
+ border-radius:22px;padding:20px;
+ margin-bottom:17px;
+ box-shadow:0 8px 25px #0007;
+}
+.heading{
+ color:#f4ce70;text-align:center;
+ font-size:17px;font-weight:bold;
+}
+.number{
+ text-align:center;font-size:65px;
+ font-weight:900;color:#ffdc75;
+ letter-spacing:9px;padding:20px 0;
+ text-shadow:0 0 22px #e2a83e;
+}
+.note{text-align:center;color:#aebfd3;font-size:12px}
+.result{
+ text-align:center;font-size:43px;
+ color:#ffdb73;font-weight:bold;padding:15px;
+}
+.history{
+ display:flex;justify-content:space-between;
+ padding:13px 4px;border-bottom:1px solid #ffffff20;
+ font-size:14px;
+}
+.history b{color:#ffdc75}
+.footer{text-align:center;color:#8498b0;font-size:11px;padding:15px}
+</style>
+</head>
+<body>
+<div class="app">
+
+ <div class="header">
+  <div class="logo">ရွှေသုံးလုံး</div>
+  <div class="sub">GOLDEN 3D</div>
+  <div class="note">နေ့စဉ် ညနေ ၃:၀၀ နာရီ ထွက်သည်</div>
+ </div>
+
+ <div class="panel">
+  <div class="heading">အလိုအလျောက် ဂဏန်းပြောင်းလဲမှု</div>
+  <div class="number" id="randomNumber">000</div>
+  <div class="note">၁၀ စက္ကန့်တစ်ခါ ပြောင်းလဲမည်</div>
+ </div>
+
+ <div class="panel">
+  <div class="heading">ယနေ့ အမှန်တကယ်ထွက်ဂဏန်း</div>
+  <div class="result" id="todayResult">---</div>
+  <div class="note" id="todayDate">နေ့စွဲ</div>
+ </div>
+
+ <div class="panel">
+  <div class="heading">နောက်ဆုံး ၅ ရက်စာ မှတ်တမ်း</div>
+  <div id="historyList">
+   <div class="history">
+    <span>မှတ်တမ်း မရှိသေးပါ</span>
+    <b>---</b>
+   </div>
+  </div>
+ </div>
+
+ <div class="footer">
+  GOLDEN 3D • USER APP
+ </div>
+
+</div>
+
+<script>
+function randomThree(){
+ return String(Math.floor(Math.random()*1000)).padStart(3,"0");
+}
+function updateRandom(){
+ document.getElementById("randomNumber").textContent=randomThree();
+}
+updateRandom();
+setInterval(updateRandom,10000);
+
+document.getElementById("todayDate").textContent=
+ new Date().toLocaleDateString("en-GB");
+</script>
+</body>
+</html>
