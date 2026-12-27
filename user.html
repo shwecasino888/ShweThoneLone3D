@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="my">
 <head>
@@ -16,7 +17,7 @@ body{
  border:2px solid #d9ad43;border-radius:22px;
  background:#0c1728;box-shadow:0 0 20px #b88b3040
 }
-h2{color:#ffd45c;margin:5px}
+h2{color:#ffd45c}
 .date{color:#ddd;margin:15px}
 .number{
  font-size:65px;font-weight:bold;color:#ffd45c;
@@ -25,51 +26,129 @@ h2{color:#ffd45c;margin:5px}
 .status{color:#ddd;font-size:14px}
 .ticker{color:#ffd45c;margin-top:25px;overflow:hidden;white-space:nowrap}
 .ticker span{display:inline-block;animation:move 10s linear infinite}
-@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+@keyframes move{
+ from{transform:translateX(100%)}
+ to{transform:translateX(-100%)}
+}
 </style>
 </head>
 <body>
 <div class="card">
  <h2>ရွှေသုံးလုံး GOLDEN 3D</h2>
  <div class="date" id="date"></div>
- <div class="number" id="number">---</div>
+ <div class="number" id="number">000</div>
  <div class="status" id="status">ဂဏန်းရှာနေသည်...</div>
  <div class="ticker"><span>နေ့စဉ် 3:00 PM တွင် ထွက်ရှိသည်</span></div>
 </div>
 
 <script>
-const sheetURL =
-"https://docs.google.com/spreadsheets/d/1XQyqQOiXDOaUH9r0Ij_Q813t7huUthUZmPhNpQAj7PU/gviz/tq?tqx=out:csv&sheet=Form%20Responses%201";
+const sheetURL="https://docs.google.com/spreadsheets/d/1XQyqQOiXDOaUH9r0Ij_Q813t7huUthUZmPhNpQAj7PU/gviz/tq?tqx=out:csv&sheet=Form%20Responses%201";
 
-function showDate(){
- document.getElementById("date").textContent =
- new Date().toLocaleDateString("en-GB");
+let officialNumber="";
+let officialDate="";
+let randomTimer;
+
+function todayKey(){
+ const d=new Date();
+ return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+}
+
+function parseDate(s){
+ s=s.replace(/"/g,"").trim();
+ let d=new Date(s);
+ if(!isNaN(d)) return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+
+ const p=s.split(/[\/\-]/);
+ if(p.length===3){
+  let a=Number(p[0]),b=Number(p[1]),y=Number(p[2]);
+  if(y<100)y+=2000;
+  if(a>12)return y+"-"+b+"-"+a;
+  return y+"-"+a+"-"+b;
+ }
+ return "";
+}
+
+function csvRows(text){
+ const rows=[];
+ let row=[],cell="",quote=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(c==='"'){
+   if(quote && text[i+1]==='"'){cell+='"';i++}
+   else quote=!quote;
+  }else if(c===','&&!quote){
+   row.push(cell);cell="";
+  }else if((c==='\n'||c==='\r')&&!quote){
+   if(c==='\r'&&text[i+1]==='\n')i++;
+   row.push(cell);rows.push(row);row=[];cell="";
+  }else cell+=c;
+ }
+ row.push(cell);
+ if(row.some(x=>x.trim()))rows.push(row);
+ return rows;
 }
 
 async function loadNumber(){
  try{
-  const response = await fetch(sheetURL+"&t="+Date.now());
-  if(!response.ok) throw new Error("Sheet မဖတ်နိုင်ပါ");
-  const csv = await response.text();
-  const rows = csv.trim().split(/\r?\n/).map(row=>row.split(","));
-  if(rows.length<2) throw new Error("ဂဏန်းမရှိသေးပါ");
+  const r=await fetch(sheetURL+"&t="+Date.now());
+  if(!r.ok)throw Error();
+  const rows=csvRows(await r.text());
+  const headers=rows[0].map(x=>x.replace(/^\uFEFF/,"").trim());
+  const ni=headers.indexOf("ထွက်ဂဏန်း");
+  const di=headers.indexOf("ရက်စွဲ");
+  if(ni<0||di<0)throw Error();
 
-  const last = rows[rows.length-1];
-  const number = (last[1]||"").replace(/"/g,"").trim();
+  const key=todayKey();
+  let found="";
 
-  if(/^\d{1,3}$/.test(number)){
-   document.getElementById("number").textContent=number.padStart(3,"0");
-   document.getElementById("status").textContent="Google Sheet မှ ဂဏန်းရရှိပါပြီ";
-  }else{
-   throw new Error("ဂဏန်းကို မတွေ့ပါ");
+  for(let i=1;i<rows.length;i++){
+   const n=(rows[i][ni]||"").replace(/"/g,"").trim();
+   const d=parseDate(rows[i][di]||"");
+   if(d===key && /^\d{1,3}$/.test(n))found=n.padStart(3,"0");
   }
- }catch(error){
-  document.getElementById("status").textContent="ဂဏန်းမရသေးပါ။ Sheet ခွင့်ပြုချက် စစ်ရန်လိုသည်။";
+
+  officialNumber=found;
+  officialDate=key;
+  updateDisplay();
+ }catch(e){
+  document.getElementById("status").textContent="Google Sheet ဖတ်မရပါ";
  }
 }
-showDate();
+
+function updateDisplay(){
+ const now=new Date();
+ document.getElementById("date").textContent=
+ now.toLocaleDateString("en-GB");
+
+ const after3=now.getHours()>15 ||
+ (now.getHours()===15 && now.getMinutes()>=0);
+
+ if(after3){
+  if(officialNumber && officialDate===todayKey()){
+   document.getElementById("number").textContent=officialNumber;
+   document.getElementById("status").textContent="ယနေ့ ထွက်ဂဏန်း";
+  }else{
+   document.getElementById("number").textContent="---";
+   document.getElementById("status").textContent="ယနေ့ ထွက်ဂဏန်း မထွက်သေးပါ";
+  }
+ }else{
+  document.getElementById("status").textContent="နေ့စဉ် 3:00 PM တွင် ထွက်ရှိမည်";
+ }
+}
+
+function randomNumber(){
+ const now=new Date();
+ if(now.getHours()<15){
+  document.getElementById("number").textContent=
+  String(Math.floor(Math.random()*1000)).padStart(3,"0");
+ }else updateDisplay();
+}
+
 loadNumber();
+randomNumber();
 setInterval(loadNumber,15000);
+setInterval(randomNumber,10000);
+setInterval(updateDisplay,1000);
 </script>
 </body>
 </html>
