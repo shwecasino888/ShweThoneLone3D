@@ -3,226 +3,74 @@
 <html lang="my">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ရွှေသုံးလုံး Golden3D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ရွှေသုံးလုံး 3D</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;
- background:radial-gradient(ellipse at top,#263d5b,#07101d 65%);
- color:white;font-family:sans-serif;
- padding:18px 12px;
+ margin:0;min-height:100vh;padding:20px 14px;
+ background:linear-gradient(145deg,#050b16,#17243b);
+ color:white;font-family:sans-serif;text-align:center
 }
-.app{max-width:430px;margin:auto}
-.header{
- text-align:center;padding:25px 12px;
- border:1px solid #d6ad50;border-radius:22px 22px 0 0;
- background:linear-gradient(135deg,#1d3048,#091321);
+.card{
+ max-width:430px;margin:30px auto;padding:25px 15px;
+ border:2px solid #d9ad43;border-radius:22px;
+ background:#0c1728;box-shadow:0 0 20px #b88b3040
 }
-.logo{
- font-size:32px;font-weight:bold;color:#ffdf80;
- text-shadow:0 0 18px #e6b84c;
-}
-.sub{font-size:12px;letter-spacing:4px;color:#d9bd7b;margin-top:8px}
-.line{
- height:2px;margin-top:20px;
- background:linear-gradient(90deg,transparent,#f5d477,transparent)
-}
-.slidebox{
- overflow:hidden;white-space:nowrap;
- background:#b88a2c18;border:1px solid #a9843e;
- padding:13px 0;margin-top:15px;border-radius:12px;
-}
-.slide{
- display:inline-block;
- padding-left:100%;
- color:#ffdf80;font-weight:bold;
- animation:move 12s linear infinite;
-}
-@keyframes move{
- from{transform:translateX(0)}
- to{transform:translateX(-100%)}
-}
-.main{
- text-align:center;padding:25px 16px;
- background:linear-gradient(145deg,#172940,#091523);
- border-left:1px solid #b99037;
- border-right:1px solid #b99037;
-}
-.date{
- color:#e8ca7c;font-size:19px;
- font-weight:bold;margin-bottom:22px;
-}
-.label{color:#b9c7d9;font-size:14px}
-.numberbox{
- margin:18px auto;padding:22px 8px;
- border:1px solid #d5ad51;border-radius:20px;
- background:linear-gradient(145deg,#07101c,#20334d);
- box-shadow:0 0 25px #d6a83c30,inset 0 0 20px #d6a83c18;
-}
+h2{color:#ffd45c;margin:5px}
+.date{color:#ddd;margin:15px}
 .number{
- color:#ffdf78;font-size:76px;
- font-weight:900;letter-spacing:9px;
- text-shadow:0 0 15px #f4c95d;
+ font-size:65px;font-weight:bold;color:#ffd45c;
+ margin:25px 0;text-shadow:0 0 18px #d99b25
 }
-.status{font-size:13px;color:#c5d0df;margin-top:15px}
-.result{
- margin-top:22px;padding:17px 10px;
- border:1px solid #a98743;border-radius:14px;
- background:#d4a63b10;
-}
-.resulttitle{color:#f1d58e;font-size:15px}
-.resultdate{color:#b9c7d9;margin:12px 0}
-.resultnum{font-size:34px;color:#ffdf78;font-weight:bold}
-.footer{
- text-align:center;padding:18px;
- background:#081321;border:1px solid #b99037;
- border-top:0;border-radius:0 0 22px 22px;
- color:#8291a5;font-size:12px
-}
+.status{color:#ddd;font-size:14px}
+.ticker{color:#ffd45c;margin-top:25px;overflow:hidden;white-space:nowrap}
+.ticker span{display:inline-block;animation:move 10s linear infinite}
+@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
 </style>
 </head>
 <body>
-<div class="app">
-
- <div class="header">
-  <div class="logo">ရွှေသုံးလုံး</div>
-  <div class="sub">GOLDEN 3D</div>
-  <div class="line"></div>
- </div>
-
- <div class="slidebox">
-  <div class="slide">
-    နေ့စဉ် 3:00 PM တွင် ထွက်ရှိသည်  ပိတ်ရက်မရှိ နေ့စဉ် 3D 
-  </div>
- </div>
-
- <div class="main">
-  <div class="date" id="today">-- - -- - ----</div>
-  <div class="label">TODAY 3D NUMBER</div>
-
-  <div class="numberbox">
-   <div class="number" id="number">000</div>
-  </div>
-
-  <div class="status" id="status">စတင်နေသည်...</div>
-
-  <div class="result">
-   <div class="resulttitle">နေ့စဉ် ထွက်ဂဏန်း</div>
-   <div class="resultdate" id="resultdate">-- - -- - ----</div>
-   <div class="resultnum" id="resultnum">---</div>
-  </div>
- </div>
-
- <div class="footer">
-  GOLDEN 3D  DAILY RESULT
- </div>
+<div class="card">
+ <h2>ရွှေသုံးလုံး GOLDEN 3D</h2>
+ <div class="date" id="date"></div>
+ <div class="number" id="number">---</div>
+ <div class="status" id="status">ဂဏန်းရှာနေသည်...</div>
+ <div class="ticker"><span>နေ့စဉ် 3:00 PM တွင် ထွက်ရှိသည်</span></div>
 </div>
 
 <script>
 const sheetURL =
 "https://docs.google.com/spreadsheets/d/1XQyqQOiXDOaUH9r0Ij_Q813t7huUthUZmPhNpQAj7PU/gviz/tq?tqx=out:csv&sheet=Form%20Responses%201";
 
-let officialNumber="";
-let officialDate="";
-let currentDay="";
-let randomTimer=null;
+function showDate(){
+ document.getElementById("date").textContent =
+ new Date().toLocaleDateString("en-GB");
+}
 
-function dateKey(d){
- return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-}
-function dateText(d){
- return String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear();
-}
-function normalizeDate(value){
- value=(value||"").trim().replace(/^"|"$/g,"");
- let m=value.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
- if(m)return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");
- m=value.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
- if(m)return m[3]+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");
- return "";
-}
-function parseCSV(text){
- const rows=[];let row=[],cell="",q=false;
- for(let i=0;i<text.length;i++){
-  let c=text[i];
-  if(c==='"'){
-   if(q&&text[i+1]==='"'){cell+='"';i++}
-   else q=!q;
-  }else if(c===","&&!q){row.push(cell);cell=""}
-  else if((c==="\n"||c==="\r")&&!q){
-   if(c==="\r"&&text[i+1]==="\n")i++;
-   row.push(cell);rows.push(row);row=[];cell="";
-  }else cell+=c;
- }
- if(cell||row.length){row.push(cell);rows.push(row)}
- return rows;
-}
-async function fetchAdminResult(){
+async function loadNumber(){
  try{
-  const r=await fetch(sheetURL+"&t="+Date.now());
-  if(!r.ok)throw Error();
-  const rows=parseCSV(await r.text());
-  const heads=rows[0].map(x=>x.trim().replace(/^"|"$/g,""));
-  const ni=heads.indexOf("ထွက်ဂဏန်း");
-  const di=heads.indexOf("ရက်စွဲ");
-  if(ni<0||di<0)throw Error();
+  const response = await fetch(sheetURL+"&t="+Date.now());
+  if(!response.ok) throw new Error("Sheet မဖတ်နိုင်ပါ");
+  const csv = await response.text();
+  const rows = csv.trim().split(/\r?\n/).map(row=>row.split(","));
+  if(rows.length<2) throw new Error("ဂဏန်းမရှိသေးပါ");
 
-  const today=dateKey(new Date());
-  let found="";
-  for(let i=rows.length-1;i>=1;i--){
-   const n=(rows[i][ni]||"").trim().replace(/^"|"$/g,"");
-   const d=normalizeDate(rows[i][di]);
-   if(d===today&&/^\d{1,3}$/.test(n)){
-    found=n.padStart(3,"0");
-    break;
-   }
+  const last = rows[rows.length-1];
+  const number = (last[1]||"").replace(/"/g,"").trim();
+
+  if(/^\d{1,3}$/.test(number)){
+   document.getElementById("number").textContent=number.padStart(3,"0");
+   document.getElementById("status").textContent="Google Sheet မှ ဂဏန်းရရှိပါပြီ";
+  }else{
+   throw new Error("ဂဏန်းကို မတွေ့ပါ");
   }
-  officialNumber=found;
-  officialDate=today;
- }catch(e){
-  officialNumber="";
+ }catch(error){
+  document.getElementById("status").textContent="ဂဏန်းမရသေးပါ။ Sheet ခွင့်ပြုချက် စစ်ရန်လိုသည်။";
  }
 }
-function randomNumber(){
- return String(Math.floor(Math.random()*1000)).padStart(3,"0");
-}
-function updateScreen(){
- const now=new Date();
- const today=dateKey(now);
- const time=now.getHours()*60+now.getMinutes();
-
- document.getElementById("today").textContent=dateText(now);
- document.getElementById("resultdate").textContent=dateText(now);
-
- if(today!==currentDay){
-  currentDay=today;
-  officialNumber="";
-  document.getElementById("resultnum").textContent="---";
-  fetchAdminResult();
- }
-
- if(time<15*60){
-  document.getElementById("number").textContent=randomNumber();
-  document.getElementById("status").textContent="3:00 PM အတွက် စောင့်ဆိုင်းနေသည်";
-  document.getElementById("resultnum").textContent="မထွက်သေးပါ";
- }else if(officialNumber&&officialDate===today){
-  document.getElementById("number").textContent=officialNumber;
-  document.getElementById("resultnum").textContent=officialNumber;
-  document.getElementById("status").textContent="ယနေ့ တရားဝင်ထွက်ဂဏန်း";
- }else{
-  document.getElementById("number").textContent="---";
-  document.getElementById("resultnum").textContent="စောင့်ဆိုင်းပါ";
-  document.getElementById("status").textContent="Admin ရလဒ်ထည့်ရန် စောင့်နေသည်";
- }
-}
-async function check(){
- await fetchAdminResult();
- updateScreen();
-}
-updateScreen();
-setInterval(updateScreen,10000);
-setInterval(check,30000);
+showDate();
+loadNumber();
+setInterval(loadNumber,15000);
 </script>
 </body>
 </html>
