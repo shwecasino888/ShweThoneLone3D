@@ -3,335 +3,495 @@
 <html lang="my">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e1b">
 <title>ရွှေသုံးလုံး GOLDEN 3D</title>
 
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 
 body{
- margin:0;
- min-height:100vh;
- padding:20px 14px;
- background:
- radial-gradient(circle at top,#263b59 0%,transparent 45%),
- linear-gradient(145deg,#030813,#101b2e,#050a14);
- color:#fff;
- font-family:sans-serif;
- text-align:center;
+  min-height:100vh;
+  padding:16px 12px 28px;
+  color:#fff;
+  background:
+    radial-gradient(ellipse at top,#263653 0%,#101a2b 42%,#030711 100%);
+  font-family:"Noto Sans Myanmar","Myanmar Text",Arial,sans-serif;
 }
 
-.container{
- max-width:430px;
- margin:20px auto;
+.app{
+  width:100%;
+  max-width:430px;
+  margin:auto;
+  overflow:hidden;
+  border:1px solid rgba(255,211,104,.5);
+  border-radius:25px;
+  background:linear-gradient(160deg,#152238,#080f1c 75%);
+  box-shadow:0 12px 38px rgba(0,0,0,.5),0 0 25px rgba(255,190,65,.1);
 }
 
 .header{
- padding:25px 15px;
- border:1px solid #d8ae4b;
- border-radius:22px;
- background:linear-gradient(145deg,#172942,#091321);
- box-shadow:0 0 25px #d6a83b30;
+  text-align:center;
+  padding:25px 15px 21px;
+  background:linear-gradient(135deg,#293b56,#101a2b);
+  border-bottom:1px solid rgba(255,210,100,.3);
 }
 
 .logo{
- font-size:30px;
- font-weight:bold;
- color:#ffd76a;
- text-shadow:0 0 15px #d9a832;
+  color:#ffdc83;
+  font-size:35px;
+  font-weight:900;
+  letter-spacing:3px;
+  text-shadow:0 0 17px rgba(255,200,70,.5);
+}
+
+.brand{
+  color:#fff0c2;
+  font-size:17px;
+  font-weight:bold;
+  margin-top:4px;
 }
 
 .subtitle{
- color:#e6c878;
- font-size:14px;
- margin-top:8px;
+  color:#c4b994;
+  font-size:12px;
+  margin-top:9px;
+}
+
+.date-card{
+  margin:17px 15px 0;
+  padding:16px 10px;
+  text-align:center;
+  border:1px solid rgba(255,207,91,.35);
+  border-radius:16px;
+  background:linear-gradient(135deg,rgba(255,207,91,.12),rgba(255,255,255,.025));
+}
+
+.date-title{
+  color:#fbd777;
+  font-size:14px;
+  font-weight:bold;
+  margin-bottom:9px;
+}
+
+.date-day{
+  color:#fff;
+  font-size:20px;
+  font-weight:bold;
+}
+
+.date-full{
+  color:#d0d3dc;
+  font-size:13px;
+  margin-top:7px;
 }
 
 .clock{
- margin-top:20px;
- color:#fff;
- font-size:15px;
+  color:#f7d47a;
+  font-size:16px;
+  font-weight:bold;
+  margin-top:11px;
+  letter-spacing:1px;
 }
 
-.result{
- margin-top:20px;
- padding:28px 15px;
- border:2px solid #d8ae4b;
- border-radius:22px;
- background:linear-gradient(145deg,#101e32,#07101d);
- box-shadow:0 0 25px #d6a83b25;
+.result-area{
+  padding:25px 18px 21px;
+  text-align:center;
 }
 
-.result-title{
- color:#ffd76a;
- font-size:19px;
- font-weight:bold;
+.result-heading{
+  color:#ffdc80;
+  font-size:23px;
+  font-weight:900;
+  text-shadow:0 0 12px rgba(255,193,65,.3);
+}
+
+.result-sub{
+  color:#b7bdc9;
+  font-size:11px;
+  margin-top:7px;
+  letter-spacing:1px;
+}
+
+.number-box{
+  margin:21px auto 15px;
+  width:100%;
+  min-height:160px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:22px;
+  border:2px solid #d9ad4c;
+  background:radial-gradient(circle,#293a50 0%,#101b2b 65%,#080f1b 100%);
+  box-shadow:inset 0 0 25px rgba(255,198,73,.1),0 0 22px rgba(255,190,55,.15);
 }
 
 .number{
- font-size:76px;
- font-weight:bold;
- letter-spacing:8px;
- color:#ffd45c;
- margin:25px 0;
- text-shadow:0 0 20px #dca72e;
+  color:#ffe18a;
+  font-family:Arial,sans-serif;
+  font-size:76px;
+  font-weight:900;
+  letter-spacing:9px;
+  text-shadow:0 0 10px rgba(255,205,91,.65),0 0 25px rgba(255,180,40,.35);
 }
 
 .status{
- color:#ddd;
- font-size:14px;
- min-height:22px;
+  color:#f2d17c;
+  font-size:13px;
+  margin-top:10px;
+  min-height:25px;
+  line-height:1.8;
 }
 
-.info{
- margin-top:18px;
- padding:16px;
- border:1px solid #66532c;
- border-radius:15px;
- background:#101b2b;
- color:#e9d49a;
- line-height:1.8;
+.release{
+  margin:8px 15px 18px;
+  padding:14px 10px;
+  border-radius:13px;
+  text-align:center;
+  background:rgba(255,199,73,.08);
+  border:1px solid rgba(255,199,73,.25);
+  color:#f5d78d;
+  font-size:13px;
+  line-height:2;
 }
 
 .ticker{
- margin-top:20px;
- padding:13px 0;
- overflow:hidden;
- white-space:nowrap;
- border-top:1px solid #80652e;
- border-bottom:1px solid #80652e;
- color:#ffd76a;
+  overflow:hidden;
+  white-space:nowrap;
+  background:linear-gradient(90deg,#6e4a0b,#d6a83f,#76500d);
+  color:#fff7dc;
+  padding:11px 0;
+  font-size:13px;
+  font-weight:bold;
 }
 
 .ticker span{
- display:inline-block;
- animation:move 12s linear infinite;
+  display:inline-block;
+  padding-left:100%;
+  animation:move 16s linear infinite;
 }
 
 @keyframes move{
- from{transform:translateX(100%)}
- to{transform:translateX(-100%)}
+  from{transform:translateX(0)}
+  to{transform:translateX(-100%)}
 }
 
 .footer{
- margin-top:20px;
- color:#8794a7;
- font-size:12px;
+  text-align:center;
+  padding:18px 10px;
+  color:#8792a5;
+  font-size:11px;
+  line-height:1.9;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+
+.footer strong{color:#e7c36f}
+
+@media(max-width:360px){
+  .number{font-size:65px}
+  .result-heading{font-size:20px}
+  .date-day{font-size:18px}
 }
 </style>
 </head>
 
 <body>
-<div class="container">
+<div class="app">
 
- <div class="header">
-  <div class="logo">ရွှေသုံးလုံး</div>
-  <div class="subtitle">GOLDEN 3D</div>
-  <div class="clock" id="clock">နေ့စွဲနှင့်အချိန်</div>
- </div>
+  <header class="header">
+    <div class="logo">GOLDEN 3D</div>
+    <div class="brand">ရွှေသုံးလုံး</div>
+    <div class="subtitle">နေ့စဉ် 3D ရလဒ် ဝန်ဆောင်မှု</div>
+  </header>
 
- <div class="result">
-  <div class="result-title">ယနေ့ 3D ထွက်ဂဏန်း</div>
-  <div class="number" id="number">000</div>
-  <div class="status" id="status">အချက်အလက်ရှာနေသည်...</div>
- </div>
+  <section class="date-card">
+    <div class="date-title">ယနေ့ နေ့စွဲ</div>
+    <div class="date-day" id="dayName">နေ့အမည်</div>
+    <div class="date-full" id="dateText">ရက်စွဲ</div>
+    <div class="clock" id="clock">00:00:00</div>
+  </section>
 
- <div class="info">
-  နေ့စဉ် 3:00 PM တွင် ထွက်ရှိသည်<br>
-  ပိတ်ရက်မရှိ 3D ဝန်ဆောင်မှု
- </div>
+  <main class="result-area">
+    <div class="result-heading">ယနေ့ထွက်ဂဏန်း</div>
+    <div class="result-sub">GOLDEN 3D OFFICIAL RESULT</div>
 
- <div class="ticker">
-  <span>ရွှေသုံးလုံး GOLDEN 3D • နေ့စဉ် 3:00 PM တွင် ထွက်ရှိသည် •</span>
- </div>
+    <div class="number-box">
+      <div class="number" id="number">000</div>
+    </div>
 
- <div class="footer">
-  GOLDEN 3D OFFICIAL RESULT
- </div>
+    <div class="status" id="status">
+      ဂဏန်းရလဒ် ရယူနေသည်...
+    </div>
+  </main>
+
+  <div class="release">
+    <div>နေ့စဉ် 3:00 PM တွင် ထွက်ရှိပါသည်</div>
+    <div>ပိတ်ရက်မရှိ နေ့စဉ် ဝန်ဆောင်မှု</div>
+  </div>
+
+  <div class="ticker">
+    <span>
+      ✦ GOLDEN 3D ✦ ယနေ့ထွက်ဂဏန်း ✦ နေ့စဉ် 3:00 PM ✦ ပိတ်ရက်မရှိ ✦
+    </span>
+  </div>
+
+  <footer class="footer">
+    <strong>GOLDEN 3D</strong><br>
+    Daily Official 3D Result
+  </footer>
 
 </div>
 
 <script>
-// စမ်းသပ်ရန် true ထားပါ
-// စမ်းပြီးပါက false ပြန်ပြောင်းပါ
-const TEST_MODE = true;
-
-// မူလ Google Sheet ချိတ်ဆက်မှု
-const sheetURL =
+const SHEET_URL =
 "https://docs.google.com/spreadsheets/d/1XQyqQOiXDOaUH9r0Ij_Q813t7huUthUZmPhNpQAj7PU/gviz/tq?tqx=out:csv&sheet=Form%20Responses%201";
 
 let officialNumber = "";
-let sheetReady = false;
+let randomNumber = "000";
+
+const weekdays = [
+  "တနင်္ဂနွေနေ့",
+  "တနင်္လာနေ့",
+  "အင်္ဂါနေ့",
+  "ဗုဒ္ဓဟူးနေ့",
+  "ကြာသပတေးနေ့",
+  "သောကြာနေ့",
+  "စနေနေ့"
+];
+
+function myanmarDigits(value){
+  const map = "၀၁၂၃၄၅၆၇၈၉";
+  return String(value).replace(/[0-9]/g,d=>map[d]);
+}
+
+function makeDateKey(y,m,d){
+  return String(y)+"-"+
+    String(m).padStart(2,"0")+"-"+
+    String(d).padStart(2,"0");
+}
 
 function todayKey(){
- const d = new Date();
- return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
-}
-
-function parseDate(value){
- let s = (value || "").replace(/"/g,"").trim();
-
- let d = new Date(s);
- if(!isNaN(d)){
-  return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
- }
-
- const p = s.split(/[\/\-]/);
-
- if(p.length === 3){
-  let a = Number(p[0]);
-  let b = Number(p[1]);
-  let y = Number(p[2]);
-
-  if(y < 100) y += 2000;
-
-  if(a > 12){
-   return y+"-"+b+"-"+a;
-  }
-
-  return y+"-"+a+"-"+b;
- }
-
- return "";
-}
-
-function parseCSV(s){
- let rows = [];
- let row = [];
- let cell = "";
- let quote = false;
-
- for(let i=0;i<s.length;i++){
-  let c = s[i];
-
-  if(c === '"'){
-   if(quote && s[i+1] === '"'){
-    cell += '"';
-    i++;
-   }else{
-    quote = !quote;
-   }
-  }else if(c === ',' && !quote){
-   row.push(cell);
-   cell = "";
-  }else if((c === '\n' || c === '\r') && !quote){
-   if(c === '\r' && s[i+1] === '\n') i++;
-   row.push(cell);
-   rows.push(row);
-   row = [];
-   cell = "";
-  }else{
-   cell += c;
-  }
- }
-
- row.push(cell);
- if(row.some(x=>x.trim())) rows.push(row);
-
- return rows;
-}
-
-async function loadNumber(){
- try{
-  const response = await fetch(sheetURL+"&t="+Date.now());
-
-  if(!response.ok) throw Error("Sheet error");
-
-  const rows = parseCSV(await response.text());
-
-  if(rows.length < 2) throw Error("No data");
-
-  const headers = rows[0].map(x=>
-   x.replace(/^\uFEFF/,"").trim()
+  const now = new Date();
+  return makeDateKey(
+    now.getFullYear(),
+    now.getMonth()+1,
+    now.getDate()
   );
-
-  const numberIndex = headers.indexOf("ထွက်ဂဏန်း");
-  const dateIndex = headers.indexOf("ရက်စွဲ");
-
-  if(numberIndex < 0 || dateIndex < 0){
-   throw Error("Header error");
-  }
-
-  const today = todayKey();
-  officialNumber = "";
-
-  for(let i=1;i<rows.length;i++){
-   const n = (rows[i][numberIndex] || "").replace(/"/g,"").trim();
-   const d = parseDate(rows[i][dateIndex] || "");
-
-   if(d === today && /^\d{1,3}$/.test(n)){
-    officialNumber = n.padStart(3,"0");
-   }
-  }
-
-  sheetReady = true;
-  updateDisplay();
-
- }catch(error){
-  sheetReady = false;
-  document.getElementById("status").textContent =
-  "အချက်အလက်ရယူနေသည်။ ခဏစောင့်ပါ။";
- }
 }
 
-function updateClock(){
- const now = new Date();
+function updateDateTime(){
+  const now = new Date();
 
- document.getElementById("clock").textContent =
- now.toLocaleDateString("en-GB")+"  |  "+
- now.toLocaleTimeString("en-US");
+  document.getElementById("dayName").textContent =
+    weekdays[now.getDay()];
+
+  document.getElementById("dateText").textContent =
+    myanmarDigits(now.getFullYear())+" ခုနှစ်၊ "+
+    myanmarDigits(now.getMonth()+1)+" လ၊ "+
+    myanmarDigits(now.getDate())+" ရက်";
+
+  let hour = now.getHours();
+  const minute = String(now.getMinutes()).padStart(2,"0");
+  const second = String(now.getSeconds()).padStart(2,"0");
+  const ampm = hour>=12 ? "PM" : "AM";
+
+  hour = hour%12 || 12;
+
+  document.getElementById("clock").textContent =
+    myanmarDigits(hour)+":"+
+    myanmarDigits(minute)+":"+
+    myanmarDigits(second)+" "+ampm;
 }
 
-function updateDisplay(){
- const now = new Date();
- const after3PM = now.getHours() >= 15;
+function parseCSV(text){
+  const rows=[];
+  let row=[];
+  let cell="";
+  let inside=false;
 
- if(TEST_MODE && sheetReady && officialNumber){
-  document.getElementById("number").textContent = officialNumber;
-  document.getElementById("status").textContent =
-  "TEST MODE - Sheet မှ ဂဏန်းရရှိပါသည်";
-  return;
- }
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    const next=text[i+1];
 
- if(after3PM){
-  if(sheetReady && officialNumber){
-   document.getElementById("number").textContent = officialNumber;
-   document.getElementById("status").textContent = "ယနေ့ ထွက်ဂဏန်း";
+    if(ch==='"' && inside && next==='"'){
+      cell+='"';
+      i++;
+    }else if(ch==='"'){
+      inside=!inside;
+    }else if(ch==="," && !inside){
+      row.push(cell.trim());
+      cell="";
+    }else if((ch==="\n" || ch==="\r") && !inside){
+      if(ch==="\r" && next==="\n") i++;
+      row.push(cell.trim());
+      if(row.some(v=>v!=="")) rows.push(row);
+      row=[];
+      cell="";
+    }else{
+      cell+=ch;
+    }
+  }
+
+  row.push(cell.trim());
+  if(row.some(v=>v!=="")) rows.push(row);
+
+  return rows;
+}
+
+function parseSheetDate(value){
+  if(!value) return "";
+
+  const s=String(value).trim();
+
+  let match=s.match(/Date\((\d+),(\d+),(\d+)\)/i);
+  if(match){
+    return makeDateKey(
+      Number(match[1]),
+      Number(match[2])+1,
+      Number(match[3])
+    );
+  }
+
+  match=s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+  if(match){
+    return makeDateKey(
+      Number(match[1]),
+      Number(match[2]),
+      Number(match[3])
+    );
+  }
+
+  match=s.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})/);
+  if(match){
+    const a=Number(match[1]);
+    const b=Number(match[2]);
+    const y=Number(match[3]);
+
+    let m,d;
+
+    if(a>12){
+      d=a;
+      m=b;
+    }else if(b>12){
+      m=a;
+      d=b;
+    }else{
+      m=a;
+      d=b;
+    }
+
+    return makeDateKey(y,m,d);
+  }
+
+  const parsed=new Date(s);
+  if(!isNaN(parsed.getTime())){
+    return makeDateKey(
+      parsed.getFullYear(),
+      parsed.getMonth()+1,
+      parsed.getDate()
+    );
+  }
+
+  return "";
+}
+
+async function loadResult(){
+  try{
+    const response=await fetch(
+      SHEET_URL+"&_="+Date.now(),
+      {cache:"no-store"}
+    );
+
+    if(!response.ok){
+      throw new Error("Sheet connection failed");
+    }
+
+    const csv=await response.text();
+    const rows=parseCSV(csv);
+
+    if(rows.length<2){
+      officialNumber="";
+      showNumber();
+      return;
+    }
+
+    const headers=rows[0].map(h=>
+      String(h).replace(/^\uFEFF/,"").trim()
+    );
+
+    const numberIndex=headers.indexOf("ထွက်ဂဏန်း");
+    const dateIndex=headers.indexOf("ရက်စွဲ");
+
+    if(numberIndex===-1 || dateIndex===-1){
+      throw new Error("Column not found");
+    }
+
+    const today=todayKey();
+    let found="";
+
+    for(let i=1;i<rows.length;i++){
+      const number=String(rows[i][numberIndex]||"")
+        .replace(/[^0-9]/g,"");
+
+      const date=parseSheetDate(rows[i][dateIndex]);
+
+      if(date===today && number!==""){
+        found=number.padStart(3,"0").slice(-3);
+      }
+    }
+
+    officialNumber=found;
+    showNumber();
+
+  }catch(error){
+    console.log(error);
+    document.getElementById("status").textContent =
+      "ဒေတာချိတ်ဆက်မှုကို စစ်ဆေးနေသည်...";
+  }
+}
+
+function showNumber(){
+  const now=new Date();
+  const afterThree=now.getHours()>=15;
+
+  const numberElement=document.getElementById("number");
+  const statusElement=document.getElementById("status");
+
+  if(afterThree && officialNumber){
+    numberElement.textContent=officialNumber;
+    statusElement.textContent="ယနေ့ တရားဝင်ထွက်ဂဏန်း";
+  }else if(afterThree){
+    numberElement.textContent="---";
+    statusElement.textContent="ယနေ့ရလဒ် မရရှိသေးပါ";
   }else{
-   document.getElementById("number").textContent = "---";
-   document.getElementById("status").textContent =
-   "ယနေ့ ထွက်ဂဏန်း မရရှိသေးပါ";
+    numberElement.textContent=randomNumber;
+    statusElement.textContent=
+      "နေ့လယ် 3:00 PM တွင် တရားဝင်ရလဒ် ထွက်ရှိပါမည်";
   }
- }
 }
 
-function randomNumber(){
- const now = new Date();
+function changeRandomNumber(){
+  const now=new Date();
 
- if(TEST_MODE && sheetReady && officialNumber){
-  updateDisplay();
-  return;
- }
+  if(now.getHours()>=15){
+    showNumber();
+    return;
+  }
 
- if(now.getHours() < 15){
-  document.getElementById("number").textContent =
-  String(Math.floor(Math.random()*1000)).padStart(3,"0");
+  randomNumber=String(
+    Math.floor(Math.random()*1000)
+  ).padStart(3,"0");
 
-  document.getElementById("status").textContent =
-  "နေ့စဉ် 3:00 PM တွင် ထွက်ရှိမည်";
- }else{
-  updateDisplay();
- }
+  showNumber();
 }
 
-updateClock();
-loadNumber();
-randomNumber();
+updateDateTime();
+changeRandomNumber();
+loadResult();
 
-setInterval(loadNumber,15000);
-setInterval(randomNumber,10000);
-setInterval(updateDisplay,1000);
-setInterval(updateClock,1000);
+setInterval(updateDateTime,1000);
+setInterval(changeRandomNumber,10000);
+setInterval(loadResult,15000);
 </script>
 
 </body>
