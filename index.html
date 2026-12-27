@@ -3,8 +3,8 @@
 <html lang="my">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ရွှေသုံးလုံး 3D Admin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golden3D Admin</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -26,29 +26,19 @@ body{
  border-radius:15px;padding:17px;margin-bottom:16px;
 }
 h3{color:#ffd45c;margin-top:0}
-label{display:block;margin:13px 0 7px}
-input,select{
- width:100%;padding:13px;border-radius:9px;
- border:1px solid #526078;background:#081321;
- color:white;font-size:17px;
+iframe{
+ width:100%;height:750px;
+ border:0;border-radius:10px;
+ background:white;
 }
-button{
- padding:12px;border:0;border-radius:9px;
- font-size:16px;font-weight:bold;cursor:pointer;
+.open{
+ display:block;text-align:center;
+ padding:14px;background:#ffd45c;
+ color:#111;border-radius:10px;
+ font-weight:bold;text-decoration:none;
+ margin-top:15px;
 }
-.save{width:100%;margin-top:17px;background:#ffd45c;color:#111}
-.item{
- padding:13px;margin-top:10px;
- border:1px solid #35445b;border-radius:10px;
- background:#0a1424;
-}
-.number{font-size:32px;color:#ffd45c;font-weight:bold}
-.actions{display:flex;gap:8px;margin-top:12px}
-.actions button{flex:1}
-.edit{background:#315b91;color:white}
-.del{background:#9b3030;color:white}
-.small{color:#aaa;font-size:13px}
-.empty{text-align:center;color:#aaa;padding:15px}
+.note{color:#bbb;font-size:13px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -62,104 +52,23 @@ button{
 
 <div class="card">
  <h3>3D ထွက်ဂဏန်း ထည့်ရန်</h3>
+ <p class="note">
+ ဂဏန်း ၃ လုံးနှင့် ရက်စွဲကို ဖြည့်ပါ။
+ ဖြည့်ပြီးပါက Submit ကိုနှိပ်ပါ။
+ User Page သို့ ရလဒ်ရောက်ရန် Google Sheet ထဲသို့ သိမ်းဆည်းပေးပါမည်။
+ </p>
 
- <label>ထွက်ဂဏန်း</label>
- <input id="number" type="text" maxlength="3"
- inputmode="numeric" placeholder="000 - 999">
+ <iframe
+ src="https://docs.google.com/forms/d/e/1FAIpQLSfT6joQFEG0GMqSm_CUkR7904CHJmIsh4VF0f9l8eg_vwV-Iw/viewform?embedded=true">
+ </iframe>
 
- <label>ရက်စွဲ</label>
- <input id="date" type="date">
-
- <label>ထွက်ချိန်</label>
- <select id="time">
-  <option value="3:00 PM">3:00 PM</option>
-  <option value="12:01 PM">12:01 PM</option>
- </select>
-
- <button class="save" onclick="saveData()">သိမ်းမည်</button>
- <p class="small" id="msg"></p>
-</div>
-
-<div class="card">
- <h3>ထွက်ဂဏန်း မှတ်တမ်း</h3>
- <div id="history"></div>
+ <a class="open"
+ href="https://docs.google.com/forms/d/e/1FAIpQLSfT6joQFEG0GMqSm_CUkR7904CHJmIsh4VF0f9l8eg_vwI/viewform"
+ target="_blank">
+ Form ကို သီးခြားဖွင့်ရန်
+ </a>
 </div>
 
 </div>
-
-<script>
-let data=JSON.parse(localStorage.getItem("golden3d_data")||"[]");
-let editIndex=-1;
-
-document.getElementById("date").value=
- new Date().toISOString().slice(0,10);
-
-function saveData(){
- let number=document.getElementById("number").value.trim();
- let date=document.getElementById("date").value;
- let time=document.getElementById("time").value;
-
- if(!/^\d{3}$/.test(number)){
-  alert("ဂဏန်း ၃ လုံး ထည့်ပါ။ ဥပမာ 007");
-  return;
- }
- if(!date){
-  alert("ရက်စွဲရွေးပါ");
-  return;
- }
-
- let record={number,date,time};
-
- if(editIndex===-1){
-  data.unshift(record);
- }else{
-  data[editIndex]=record;
-  editIndex=-1;
- }
-
- localStorage.setItem("golden3d_data",JSON.stringify(data));
- document.getElementById("number").value="";
- document.getElementById("msg").textContent="သိမ်းဆည်းပြီးပါပြီ။";
- showData();
-}
-
-function showData(){
- let box=document.getElementById("history");
-
- if(data.length===0){
-  box.innerHTML='<div class="empty">မှတ်တမ်းမရှိသေးပါ။</div>';
-  return;
- }
-
- box.innerHTML=data.map((r,i)=>`
-  <div class="item">
-   <div class="number">${r.number}</div>
-   <div>${r.date} | ${r.time}</div>
-   <div class="actions">
-    <button class="edit" onclick="editData(${i})">ပြင်မည်</button>
-    <button class="del" onclick="deleteData(${i})">ဖျက်မည်</button>
-   </div>
-  </div>
- `).join("");
-}
-
-function editData(i){
- editIndex=i;
- document.getElementById("number").value=data[i].number;
- document.getElementById("date").value=data[i].date;
- document.getElementById("time").value=data[i].time;
- window.scrollTo(0,0);
-}
-
-function deleteData(i){
- if(confirm("ဒီဂဏန်းကို ဖျက်မှာ သေချာပါသလား။")){
-  data.splice(i,1);
-  localStorage.setItem("golden3d_data",JSON.stringify(data));
-  showData();
- }
-}
-
-showData();
-</script>
 </body>
 </html>
