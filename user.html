@@ -73,7 +73,7 @@ body{
   color:#b9d7ff;
   font-size:11px;
   margin-bottom:7px;
-  padding:5px;
+  padding:7px 5px;
   border-radius:8px;
   background:rgba(90,145,220,.12);
   border:1px solid rgba(130,180,255,.2);
@@ -101,15 +101,11 @@ body{
   text-shadow:0 0 10px rgba(80,255,225,.65),0 0 24px rgba(50,220,210,.35);
 }
 
+/* အောက်က status စာသားကို မပြတော့ပါ */
 .status{
-  color:#d5e9ef;
-  font-size:11px;
-  margin-top:5px;
-  min-height:20px;
-  line-height:1.6;
+  display:none;
 }
 
-/* အဆရေပြသည့် အရောင်အသစ် */
 .payout{
   margin:5px 10px 9px;
   padding:9px 5px;
@@ -251,7 +247,11 @@ body{
 </section>
 
 <main class="result-area">
-  <div class="result-date" id="resultDate">ရက်စွဲ / ခုနှစ် / 3:00 PM</div>
+
+  <!-- နေ့စွဲ၊ ယနေ့ထွက်ဂဏန်းနှင့် အချိန် -->
+  <div class="result-date" id="resultDate">
+    ယနေ့ထွက်ဂဏန်း | ရက်စွဲ | 3:00 PM
+  </div>
 
   <div class="number-box">
     <div class="number" id="number">000</div>
@@ -260,7 +260,6 @@ body{
   <div class="status" id="status">ဂဏန်းရလဒ် ရယူနေသည်...</div>
 </main>
 
-<!-- ဂဏန်းအောက်က အဆရေပြသည့်နေရာ -->
 <section class="payout">
   <div class="payout-title">ရွှေထိုင်း3D အဆရေ</div>
   <div class="payout-line">ရှေ့ဂဏန်း 2 လုံးတူ အဆရေ 70</div>
@@ -350,10 +349,11 @@ function updateDateTime(){
     myanmarDigits(second)+" "+ampm;
 
   document.getElementById("resultDate").textContent=
+    "ယနေ့ထွက်ဂဏန်း | "+
     myanmarDigits(now.getDate())+" / "+
     myanmarDigits(now.getMonth()+1)+" / "+
     myanmarDigits(now.getFullYear())+
-    " ခုနှစ်  |  3:00 PM";
+    " ခုနှစ် | 3:00 PM";
 }
 
 function parseCSV(text){
