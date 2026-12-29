@@ -9,318 +9,128 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 body{
- min-height:100vh;
- padding:7px;
- color:#fff;
+ min-height:100vh;padding:7px;color:#fff;
  background:radial-gradient(ellipse at top,#263653 0%,#101a2b 48%,#030711 100%);
  font-family:"Noto Sans Myanmar","Myanmar Text",Arial,sans-serif;
 }
-
 .app{
- width:100%;
- max-width:430px;
- margin:auto;
- overflow:hidden;
- border:1px solid rgba(70,245,220,.55);
- border-radius:20px;
+ width:100%;max-width:430px;margin:auto;overflow:hidden;
+ border:1px solid rgba(70,245,220,.55);border-radius:20px;
  background:linear-gradient(160deg,#152238,#080f1c 75%);
  box-shadow:0 8px 28px rgba(0,0,0,.5),0 0 20px rgba(40,230,210,.12);
 }
-
 .header{
- text-align:center;
- padding:13px 10px 10px;
+ text-align:center;padding:13px 10px 10px;
  background:linear-gradient(135deg,#193e52,#101a2b);
  border-bottom:1px solid rgba(70,245,220,.3);
 }
+.logo{color:#64ffe0;font-size:30px;font-weight:900;letter-spacing:1px;text-shadow:0 0 15px rgba(50,255,220,.5)}
+.subtitle{color:#b9d9df;font-size:11px;margin-top:4px}
 
-.logo{
- color:#64ffe0;
- font-size:30px;
- font-weight:900;
- letter-spacing:1px;
- text-shadow:0 0 15px rgba(50,255,220,.5);
-}
-
-.subtitle{
- color:#b9d9df;
- font-size:11px;
- margin-top:4px;
-}
-
-/* Modern Internet box */
+/* Modern Internet */
 .internet-card{
- margin:10px 10px 0;
- padding:10px;
- text-align:center;
- border:1px solid rgba(70,245,220,.45);
- border-radius:13px;
+ margin:10px 10px 0;padding:11px 8px;text-align:center;
+ border:1px solid rgba(70,245,220,.45);border-radius:13px;
  background:linear-gradient(135deg,#153c50,#101a2b);
  box-shadow:0 0 14px rgba(50,230,210,.12);
 }
-
 .internet-top{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:12px;
- flex-wrap:wrap;
+ display:grid;grid-template-columns:1fr 1fr 1fr;
+ align-items:center;gap:4px;
 }
-
-.internet-time{
- color:#ffe18a;
- font-size:17px;
- font-weight:900;
- font-family:Arial,sans-serif;
+.internet-time{color:#ffe18a;font-size:15px;font-weight:900;font-family:Arial,sans-serif}
+.internet-name{color:#70ffe4;font-size:15px;font-weight:900}
+.internet-values{
+ display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;
 }
-
-.internet-name{
- color:#70ffe4;
- font-size:16px;
- font-weight:900;
- letter-spacing:.5px;
+.internet-cell{
+ min-width:0;padding:8px 4px 6px;border-radius:10px;
+ background:rgba(255,255,255,.045);
+ border:1px solid rgba(70,245,220,.2);
 }
-
-.internet-result{
- margin-top:9px;
- display:flex;
- align-items:center;
- justify-content:center;
- gap:8px;
- min-height:30px;
- color:#fff3a0;
- font-size:18px;
- font-weight:900;
-}
-
 .digit-dot{
- width:9px;
- height:9px;
- display:inline-block;
- border-radius:50%;
- background:#66ffe0;
+ width:8px;height:8px;display:block;margin:0 auto 6px;
+ border-radius:50%;background:#66ffe0;
  box-shadow:0 0 9px #66ffe0,0 0 17px #66ffe0;
 }
-
 .internet-digit{
- color:#ffe18a;
- font-size:23px;
- font-weight:900;
- font-family:Arial,sans-serif;
+ color:#ffe18a;font-size:25px;font-weight:900;
+ font-family:Arial,sans-serif;letter-spacing:3px;
 }
 
 .date-card{
- margin:9px 10px 0;
- padding:8px 7px;
- text-align:center;
- border:1px solid rgba(70,245,220,.3);
- border-radius:12px;
+ margin:9px 10px 0;padding:8px 7px;text-align:center;
+ border:1px solid rgba(70,245,220,.3);border-radius:12px;
  background:linear-gradient(135deg,rgba(50,220,210,.10),rgba(255,255,255,.025));
 }
+.date-title{color:#65f5df;font-size:11px;font-weight:bold}
+.date-day{color:#fff;font-size:16px;font-weight:bold;margin-top:2px}
+.date-full{color:#d0dbe5;font-size:11px;margin-top:2px}
+.clock{color:#71ffe1;font-size:14px;font-weight:bold;margin-top:4px}
 
-.date-title{
- color:#65f5df;
- font-size:11px;
- font-weight:bold;
-}
-
-.date-day{
- color:#fff;
- font-size:16px;
- font-weight:bold;
- margin-top:2px;
-}
-
-.date-full{
- color:#d0dbe5;
- font-size:11px;
- margin-top:2px;
-}
-
-.clock{
- color:#71ffe1;
- font-size:14px;
- font-weight:bold;
- margin-top:4px;
-}
-
-/* Official result box */
-.result-area{
- padding:10px 13px 7px;
- text-align:center;
-}
-
+.result-area{padding:10px 13px 7px;text-align:center}
 .official-card{
- margin:0 auto;
- padding:11px 9px 12px;
- border-radius:17px;
+ margin:0 auto;padding:11px 9px 12px;border-radius:17px;
  border:2px solid #4cebd5;
  background:radial-gradient(circle,#234b58 0%,#101b2b 68%,#080f1b 100%);
  box-shadow:inset 0 0 22px rgba(70,255,220,.12),0 0 18px rgba(50,230,210,.18);
 }
-
-.official-title{
- color:#80ffeb;
- font-size:15px;
- font-weight:900;
- margin-bottom:5px;
-}
-
-.official-time{
- color:#ffe18a;
- font-size:14px;
- font-weight:900;
- margin-bottom:4px;
-}
-
-.official-date{
- color:#c9e1ed;
- font-size:11px;
- line-height:1.8;
- margin-bottom:8px;
-}
-
+.official-title{color:#80ffeb;font-size:15px;font-weight:900;margin-bottom:5px}
+.official-time{color:#ffe18a;font-size:14px;font-weight:900;margin-bottom:4px}
+.official-date{color:#c9e1ed;font-size:11px;line-height:1.8;margin-bottom:8px}
 .number{
- color:#8affed;
- font-family:Arial,sans-serif;
- font-size:68px;
- font-weight:900;
- letter-spacing:8px;
+ color:#8affed;font-family:Arial,sans-serif;font-size:68px;
+ font-weight:900;letter-spacing:8px;
  text-shadow:0 0 10px rgba(80,255,225,.65),0 0 24px rgba(50,220,210,.35);
 }
-
-.status{
- display:none;
-}
+.status{display:none}
 
 .payout{
- margin:5px 10px 9px;
- padding:9px 5px;
- border-radius:13px;
- text-align:center;
- background:linear-gradient(110deg,#30165c,#153d63,#12564d);
- border:1px solid #69f5e0;
- box-shadow:0 0 15px rgba(80,255,220,.13);
+ margin:5px 10px 9px;padding:9px 5px;border-radius:13px;
+ text-align:center;background:linear-gradient(110deg,#30165c,#153d63,#12564d);
+ border:1px solid #69f5e0;box-shadow:0 0 15px rgba(80,255,220,.13);
 }
-
-.payout-title{
- color:#a5fff0;
- font-size:11px;
- font-weight:bold;
- margin-bottom:4px;
-}
-
-.payout-line{
- color:#fff;
- font-size:14px;
- font-weight:900;
- line-height:1.8;
- text-shadow:0 0 9px rgba(100,255,230,.45);
-}
-
+.payout-title{color:#a5fff0;font-size:11px;font-weight:bold;margin-bottom:4px}
+.payout-line{color:#fff;font-size:14px;font-weight:900;line-height:1.8;text-shadow:0 0 9px rgba(100,255,230,.45)}
 .release{
- margin:6px 10px 9px;
- padding:7px 5px;
- border-radius:10px;
- text-align:center;
+ margin:6px 10px 9px;padding:7px 5px;border-radius:10px;text-align:center;
  background:linear-gradient(100deg,rgba(55,120,150,.18),rgba(70,80,170,.16));
- border:1px solid rgba(100,190,230,.3);
- color:#c8e9f2;
- font-size:11px;
- line-height:1.7;
+ border:1px solid rgba(100,190,230,.3);color:#c8e9f2;font-size:11px;line-height:1.7;
 }
-
 .ticker{
- overflow:hidden;
- white-space:nowrap;
+ overflow:hidden;white-space:nowrap;
  background:linear-gradient(90deg,#163c55,#176c69,#263b79);
- color:#e0fff9;
- padding:7px 0;
- font-size:12px;
- font-weight:bold;
+ color:#e0fff9;padding:7px 0;font-size:12px;font-weight:bold;
 }
-
-.ticker span{
- display:inline-block;
- padding-left:100%;
- animation:move 17s linear infinite;
-}
-
-@keyframes move{
- from{transform:translateX(0)}
- to{transform:translateX(-100%)}
-}
+.ticker span{display:inline-block;padding-left:100%;animation:move 17s linear infinite}
+@keyframes move{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 
 .history{
- margin:9px 10px;
- padding:8px;
- border-radius:12px;
+ margin:9px 10px;padding:8px;border-radius:12px;
  border:1px solid rgba(70,245,220,.3);
  background:linear-gradient(145deg,rgba(50,200,190,.08),rgba(255,255,255,.02));
 }
-
-.history-title{
- text-align:center;
- color:#80f7e7;
- font-size:13px;
- font-weight:bold;
- margin-bottom:5px;
-}
-
+.history-title{text-align:center;color:#80f7e7;font-size:13px;font-weight:bold;margin-bottom:5px}
 .history-item{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
- padding:5px 9px;
- margin-top:4px;
- border-radius:8px;
- background:rgba(255,255,255,.055);
- border:1px solid rgba(100,220,210,.12);
+ display:flex;justify-content:space-between;align-items:center;gap:8px;
+ padding:5px 9px;margin-top:4px;border-radius:8px;
+ background:rgba(255,255,255,.055);border:1px solid rgba(100,220,210,.12);
 }
-
-.history-date{
- font-size:10px;
- color:#d5dbea;
-}
-
-.history-number{
- color:#8affed;
- font-size:18px;
- font-weight:900;
- font-family:Arial,sans-serif;
- letter-spacing:3px;
-}
-
-.history-empty{
- text-align:center;
- color:#b7bdc9;
- font-size:11px;
- padding:7px;
-}
-
+.history-date{font-size:10px;color:#d5dbea}
+.history-number{color:#8affed;font-size:18px;font-weight:900;font-family:Arial,sans-serif;letter-spacing:3px}
+.history-empty{text-align:center;color:#b7bdc9;font-size:11px;padding:7px}
 .footer{
- text-align:center;
- padding:8px 5px;
- color:#879eae;
- font-size:10px;
- line-height:1.6;
+ text-align:center;padding:8px 5px;color:#879eae;font-size:10px;line-height:1.6;
  border-top:1px solid rgba(255,255,255,.08);
 }
-
-.footer strong{
- color:#70f5df;
-}
+.footer strong{color:#70f5df}
 
 @media(max-width:360px){
- body{padding:4px}
- .logo{font-size:26px}
- .number{font-size:60px}
- .payout-line{font-size:12px}
- .history-item{padding:4px 7px}
- .internet-name{font-size:14px}
+ body{padding:4px}.logo{font-size:26px}.number{font-size:60px}
+ .payout-line{font-size:12px}.history-item{padding:4px 7px}
+ .internet-name{font-size:13px}.internet-time{font-size:13px}
+ .internet-digit{font-size:22px}
 }
 </style>
 </head>
@@ -333,16 +143,23 @@ body{
  <div class="subtitle">နေ့စဉ် 3D ရလဒ် ဝန်ဆောင်မှု</div>
 </header>
 
-<!-- Modern Internet -->
+<!-- Modern နှင့် Internet ဂဏန်းနှစ်ခု -->
 <section class="internet-card">
  <div class="internet-top">
   <div class="internet-time">9:00 AM</div>
-  <div class="internet-name">Modern Internet</div>
+  <div class="internet-name">Modern</div>
+  <div class="internet-name">Internet</div>
  </div>
 
- <div class="internet-result">
-  <span class="digit-dot"></span>
-  <span class="internet-digit" id="oneDigitText">---</span>
+ <div class="internet-values">
+  <div class="internet-cell">
+   <span class="digit-dot"></span>
+   <div class="internet-digit" id="modernNumber">---</div>
+  </div>
+  <div class="internet-cell">
+   <span class="digit-dot"></span>
+   <div class="internet-digit" id="internetNumber">---</div>
+  </div>
  </div>
 </section>
 
@@ -358,7 +175,6 @@ body{
   <div class="official-title">ယနေ့ထွက်ဂဏန်း</div>
   <div class="official-time">3:00 PM</div>
   <div class="official-date" id="resultDateText">ရက်စွဲ</div>
-
   <div class="number" id="number">000</div>
   <div class="status" id="status">ဂဏန်းရလဒ် ရယူနေသည်...</div>
  </div>
@@ -398,7 +214,8 @@ const SHEET_URL =
 "https://docs.google.com/spreadsheets/d/1XQyqQOiXDOaUH9r0Ij_Q813t7huUthUZmPhNpQAj7PU/gviz/tq?tqx=out:csv&sheet=Form%20Responses%201";
 
 let officialNumber = "";
-let oneDigitNumber = "";
+let modernNumber = "";
+let internetNumber = "";
 let randomNumber = "000";
 let historyData = [];
 
@@ -431,7 +248,6 @@ function updateDateTime(){
  const now=new Date();
 
  document.getElementById("dayName").textContent=weekdays[now.getDay()];
-
  document.getElementById("dateText").textContent=
   myanmarDigits(now.getFullYear())+" ခုနှစ်၊ "+
   myanmarDigits(now.getMonth()+1)+" လ၊ "+
@@ -444,8 +260,7 @@ function updateDateTime(){
  hour=hour%12||12;
 
  document.getElementById("clock").textContent=
-  myanmarDigits(hour)+":"+
-  myanmarDigits(minute)+":"+
+  myanmarDigits(hour)+":"+myanmarDigits(minute)+":"+
   myanmarDigits(second)+" "+ampm;
 
  document.getElementById("resultDateText").textContent=
@@ -454,14 +269,12 @@ function updateDateTime(){
   myanmarDigits(now.getFullYear())+" ခုနှစ်";
 }
 
-function updateOneDigitDisplay(){
- const el=document.getElementById("oneDigitText");
+function updateModernInternetDisplay(){
+ document.getElementById("modernNumber").textContent =
+  modernNumber || "---";
 
- if(oneDigitNumber!==""){
-  el.textContent=myanmarDigits(oneDigitNumber);
- }else{
-  el.textContent="---";
- }
+ document.getElementById("internetNumber").textContent =
+  internetNumber || "---";
 }
 
 function parseCSV(text){
@@ -472,19 +285,16 @@ function parseCSV(text){
   const ch=text[i],next=text[i+1];
 
   if(ch==='"'&&inside&&next==='"'){
-   cell+='"';
-   i++;
+   cell+='"';i++;
   }else if(ch==='"'){
    inside=!inside;
   }else if(ch===","&&!inside){
-   row.push(cell.trim());
-   cell="";
+   row.push(cell.trim());cell="";
   }else if((ch==="\n"||ch==="\r")&&!inside){
    if(ch==="\r"&&next==="\n")i++;
    row.push(cell.trim());
    if(row.some(v=>v!==""))rows.push(row);
-   row=[];
-   cell="";
+   row=[];cell="";
   }else{
    cell+=ch;
   }
@@ -492,7 +302,6 @@ function parseCSV(text){
 
  row.push(cell.trim());
  if(row.some(v=>v!==""))rows.push(row);
-
  return rows;
 }
 
@@ -548,6 +357,16 @@ function parseSheetDate(value){
  return "";
 }
 
+function normalizeHeader(value){
+ return String(value||"").toLowerCase().replace(/\s/g,"").trim();
+}
+
+function getThreeDigits(value){
+ const digits=String(value||"").replace(/[^0-9]/g,"");
+ if(!digits)return "";
+ return digits.padStart(3,"0").slice(-3);
+}
+
 function renderHistory(){
  const list=document.getElementById("historyList");
 
@@ -578,10 +397,11 @@ async function loadResult(){
 
   if(rows.length<2){
    officialNumber="";
-   oneDigitNumber="";
+   modernNumber="";
+   internetNumber="";
    historyData=[];
    renderHistory();
-   updateOneDigitDisplay();
+   updateModernInternetDisplay();
    showNumber();
    return;
   }
@@ -590,19 +410,13 @@ async function loadResult(){
    String(h).replace(/^\uFEFF/,"").trim()
   );
 
-  const numberIndex=headers.indexOf("ထွက်ဂဏန်း");
-  const dateIndex=headers.indexOf("ရက်စွဲ");
+  const normalized=headers.map(normalizeHeader);
 
-  const oneDigitIndexes=headers
-   .map((h,i)=>({
-    name:h.replace(/\s/g,""),
-    index:i
-   }))
-   .filter(x=>
-    x.name.includes("ယနေ့ထွက်ဂဏန်း") &&
-    x.name.includes("တစ်လုံး")
-   )
-   .map(x=>x.index);
+  const numberIndex=normalized.indexOf(normalizeHeader("ထွက်ဂဏန်း"));
+  const dateIndex=normalized.indexOf(normalizeHeader("ရက်စွဲ"));
+
+  const modernIndex=normalized.findIndex(h=>h.includes("modern"));
+  const internetIndex=normalized.findIndex(h=>h.includes("internet"));
 
   if(numberIndex===-1||dateIndex===-1){
    throw new Error("3D Column not found");
@@ -610,34 +424,35 @@ async function loadResult(){
 
   const today=todayKey();
   const resultsByDate={};
-  let todayOneDigit="";
+  let todayModern="";
+  let todayInternet="";
 
   for(let i=1;i<rows.length;i++){
    const date=parseSheetDate(rows[i][dateIndex]);
-
    if(!date)continue;
 
-   const number=String(rows[i][numberIndex]||"")
-    .replace(/[^0-9]/g,"");
+   const number=String(rows[i][numberIndex]||"").replace(/[^0-9]/g,"");
 
    if(number!==""){
     resultsByDate[date]=number.padStart(3,"0").slice(-3);
    }
 
    if(date===today){
-    for(const index of oneDigitIndexes){
-     const value=String(rows[i][index]||"").trim();
-     const digit=value.match(/[0-9]/);
+    if(modernIndex!==-1){
+     const value=getThreeDigits(rows[i][modernIndex]);
+     if(value)todayModern=value;
+    }
 
-     if(digit){
-      todayOneDigit=digit[0];
-     }
+    if(internetIndex!==-1){
+     const value=getThreeDigits(rows[i][internetIndex]);
+     if(value)todayInternet=value;
     }
    }
   }
 
   officialNumber=resultsByDate[today]||"";
-  oneDigitNumber=todayOneDigit;
+  modernNumber=todayModern;
+  internetNumber=todayInternet;
 
   historyData=Object.keys(resultsByDate)
    .filter(date=>date<=today)
@@ -649,7 +464,7 @@ async function loadResult(){
    }));
 
   renderHistory();
-  updateOneDigitDisplay();
+  updateModernInternetDisplay();
   showNumber();
 
  }catch(error){
@@ -702,6 +517,5 @@ setInterval(updateDateTime,1000);
 setInterval(changeRandomNumber,10000);
 setInterval(loadResult,15000);
 </script>
-
 </body>
 </html>
